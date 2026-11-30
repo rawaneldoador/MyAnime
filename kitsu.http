@@ -251,3 +251,7 @@ Accept: application/vnd.api+json
 #   What would Anime.fromJson do with it?
 GET {{base}}/anime?filter[status]=upcoming&fields[anime]=slug,description,averageRating,posterImage
 Accept: application/vnd.api+json
+
+### Test A2: Limit exceeds maximum
+GET {{base}}/anime?page[limit]=25
+Accept: application/vnd.api+json

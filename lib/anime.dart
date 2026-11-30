@@ -1,10 +1,7 @@
 class Anime {
   final String id;
-
   final String name;
-
   final String desc;
-
   final String image;
   final String rating;
 
@@ -17,12 +14,34 @@ class Anime {
   });
 
   factory Anime.fromJson(Map<String, dynamic> data) {
-    final id = data["id"];
-    final name = data["attributes"]["slug"];
-    final desc = data["attributes"]["description"];
-    final image = data["attributes"]["posterImage"]["medium"];
-    final rating = data["attributes"]["averageRating"];
+    final attributes = data["attributes"] as Map<String, dynamic>? ?? {};
 
-    return Anime(id: id, name: name, desc: desc, image: image, rating: rating);
+    final id = data["id"]?.toString() ?? "";
+
+    final name = attributes["canonicalTitle"]?.toString()
+        ?? attributes["slug"]?.toString()
+        ?? "Unknown";
+
+    final description = attributes["description"]?.toString();
+
+    final desc = (description == null || description.trim().isEmpty)
+        ? "No description"
+        : description;
+
+    final posterImage = attributes["posterImage"];
+
+    final image = posterImage is Map<String, dynamic>
+        ? posterImage["medium"]?.toString() ?? ""
+        : "";
+
+    final rating = attributes["averageRating"]?.toString() ?? "N/A";
+
+    return Anime(
+      id: id,
+      name: name,
+      desc: desc,
+      image: image,
+      rating: rating,
+    );
   }
 }

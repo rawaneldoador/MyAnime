@@ -1,12 +1,41 @@
+
 import 'package:go_router/go_router.dart';
 
+import 'auth_service.dart';
+import 'login_page.dart';
 import 'home_page.dart';
 import 'fav_page.dart';
 
 final router = GoRouter(
-  initialLocation: "/home",
+  initialLocation: '/login',
+
+  redirect: (context, state) async {
+    final loggedIn = await AuthService.isLoggedIn();
+    final isLoginPage = state.matchedLocation == '/login';
+
+    if (!loggedIn && !isLoginPage) {
+      return '/login';
+    }
+
+    if (loggedIn && isLoginPage) {
+      return '/home';
+    }
+
+    return null;
+  },
+
   routes: [
-    GoRoute(path: "/home", builder: (context, state) => const HomePage()),
-    GoRoute(path: "/fav", builder: (context, state) => const FavPage()),
+    GoRoute(
+      path: '/login',
+      builder: (context, state) => const LoginPage(),
+    ),
+    GoRoute(
+      path: '/home',
+      builder: (context, state) => const HomePage(),
+    ),
+    GoRoute(
+      path: '/fav',
+      builder: (context, state) => const FavPage(),
+    ),
   ],
 );
